@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>GitHub Issues Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LOGIN PAGE -->
+    <div class="login-page" id="loginPage">
+        <img src="assets/github-logo.png" class="logo">
+        <h2>GitHub Issues Tracker</h2>
+        <p>Sign in to manage your issues</p>
+
+        <label>Username</label>
+        <input id="username" placeholder="Enter Username">
+
+        <label>Password</label>
+        <input id="password" type="password" placeholder="Enter Password">
+
+        <button onclick="login()">Sign In</button>
+
+        <div class="demo">
+            Default:<br>
+            Username: admin<br>
+            Password: admin123
+        </div>
+    </div>
+
+    <!-- MAIN PAGE -->
+    <div class="main-page" id="mainPage">
+
+        <!-- NAVBAR -->
+        <div class="navbar">
+            <div class="nav-left">
+                <img src="assets/github-logo.png">
+                <h3>GitHub Issues Tracker</h3>
+            </div>
+            <div class="nav-right">
+                <button id="newIssueBtn">+ New Issue</button>
+                <div class="search-box">
+                    <input id="searchInput" placeholder="Search issues...">
+                    <button onclick="searchIssues()">Search</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button id="tabAll" onclick="loadAll()">All</button>
+            <button id="tabOpen" onclick="loadOpen()">Open</button>
+            <button id="tabClosed" onclick="loadClosed()">Closed</button>
+        </div>
+
+        <!-- HEADER -->
+        <div class="issue-header">
+            <div class="left">
+                <img src="assets/Aperture.png">
+                <div>
+                    <h3 id="issueCount">0 Issues</h3>
+                    <p>Track and manage your project issues</p>
+                </div>
+            </div>
+            <div class="right">
+                <span class="dot green"></span> Open
+                <span class="dot purple"></span> Closed
+            </div>
+        </div>
+
+        <!-- Spinner -->
+        <div id="spinner" class="spinner">Loading...</div>
+
+        <!-- Issues Grid -->
+        <div class="issues" id="issuesContainer"></div>
+
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal" id="modal">
+        <div class="modal-box">
+            <h2 id="mTitle"></h2>
+            <p id="mDesc"></p>
+            <p><b>Author:</b> <span id="mAuthor"></span></p>
+            <p><b>Assignee:</b> <span id="mAssignee"></span></p>
+            <p><b>Priority:</b> <span id="mPriority"></span></p>
+            <p><b>Date:</b> <span id="mDate"></span></p>
+            <button onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
